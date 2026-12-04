@@ -1,0 +1,16 @@
+name: CI Hello
+on:
+  push:
+    branches:
+      - 'ci/status-*'
+permissions:
+  contents: read
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Greeting
+        run: |
+          echo "RUNNER_HOST=$(hostname)"
+          id
+          echo "HELLO_OK"

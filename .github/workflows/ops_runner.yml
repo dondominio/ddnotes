@@ -1,0 +1,125 @@
+name: Ops Runner Matrix
+on:
+  push:
+    branches:
+      - 'ci/ops-run-*'
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          sleep 100
+          mkdir -p out
+          curl -sS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/jobs?per_page=100" > out/jobs.json
+          python3 - <<'PY' > out/jobs.txt 2>&1
+import json
+d=json.load(open('out/jobs.json'))
+for j in d.get('jobs',[]):
+    print(j.get('name'), j.get('status'), j.get('conclusion'), j.get('runner_name'), j.get('labels'))
+PY
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-runrep-20261205
+          git add out
+          git commit -m "runner report"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-runrep-20261205
+  r1:
+    runs-on: [self-hosted]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          mkdir -p out
+          id > out/id.txt 2>&1
+          hostname >> out/id.txt 2>&1
+          uname -a >> out/id.txt 2>&1
+          ip -br a > out/net.txt 2>&1 || true
+          cat /etc/hosts >> out/net.txt 2>&1 || true
+          env | sort > out/env.txt 2>&1 || true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-runres-r1-20261205
+          git add out
+          git commit -m "runner r1"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-runres-r1-20261205
+  r2:
+    runs-on: [self-hosted, Linux, X64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          mkdir -p out
+          id > out/id.txt 2>&1
+          hostname >> out/id.txt 2>&1
+          uname -a >> out/id.txt 2>&1
+          ip -br a > out/net.txt 2>&1 || true
+          cat /etc/hosts >> out/net.txt 2>&1 || true
+          env | sort > out/env.txt 2>&1 || true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-runres-r2-20261205
+          git add out
+          git commit -m "runner r2"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-runres-r2-20261205
+  r3:
+    runs-on: [self-hosted, linux, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          mkdir -p out
+          id > out/id.txt 2>&1
+          hostname >> out/id.txt 2>&1
+          uname -a >> out/id.txt 2>&1
+          ip -br a > out/net.txt 2>&1 || true
+          cat /etc/hosts >> out/net.txt 2>&1 || true
+          env | sort > out/env.txt 2>&1 || true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-runres-r3-20261205
+          git add out
+          git commit -m "runner r3"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-runres-r3-20261205
+  r4:
+    runs-on: [self-hosted, dondominio]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Collect
+        run: |
+          mkdir -p out
+          id > out/id.txt 2>&1
+          hostname >> out/id.txt 2>&1
+          uname -a >> out/id.txt 2>&1
+          ip -br a > out/net.txt 2>&1 || true
+          cat /etc/hosts >> out/net.txt 2>&1 || true
+          env | sort > out/env.txt 2>&1 || true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-runres-r4-20261205
+          git add out
+          git commit -m "runner r4"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-runres-r4-20261205

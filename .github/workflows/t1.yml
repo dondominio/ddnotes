@@ -1,0 +1,30 @@
+name: T1 Individual Nonexistent
+on:
+  push:
+    branches:
+      - 'ci/probe-*'
+permissions:
+  contents: write
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    env:
+      TESTV: ${{ secrets.NONEXISTENT_SECRET_XYZ }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write
+        run: |
+          mkdir -p out
+          printf '%s' "${TESTV:-}" > out/value.txt
+          echo "LEN=${#TESTV}" >> out/value.txt
+          env | grep -iE 'secret|token|firebase|key' | sed 's/=.*/=<set>/' >> out/value.txt || true
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/res-t1.yml-20261204
+          git add out
+          git commit -m "res t1.yml" || true
+          git push "https://x-access-token:$GH_TOKEN@github.com/dondominio/ddnotes.git" HEAD:ci/res-t1.yml-20261204

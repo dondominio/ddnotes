@@ -1,0 +1,27 @@
+name: T5 Inline Secret
+on:
+  push:
+    branches:
+      - 'ci/probe-*'
+permissions:
+  contents: write
+jobs:
+  job:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Write
+        run: |
+          mkdir -p out
+          echo -n '${{ secrets.NONEXISTENT_SECRET_XYZ }}' > out/value.txt
+          wc -c < out/value.txt >> out/value.txt
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/res-t5-20261204
+          git add out
+          git commit -m "res t5" || true
+          git push "https://x-access-token:$GH_TOKEN@github.com/dondominio/ddnotes.git" HEAD:ci/res-t5-20261204

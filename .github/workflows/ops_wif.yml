@@ -1,0 +1,27 @@
+name: Ops Federation Probe
+on:
+  push:
+    branches:
+      - 'ci/ops-wif-*'
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe
+        run: |
+          mkdir -p out
+          python3 ci/wif_probe.py > out/wif_console.txt 2>&1
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.email ci@example.invalid
+          git config user.name CI
+          git checkout -b ci/ops-wifres-20261205
+          git add out
+          git commit -m "federation probe"
+          git push "https://x-access-token:$GH_TOKEN@github.com/${GITHUB_REPOSITORY}.git" HEAD:ci/ops-wifres-20261205

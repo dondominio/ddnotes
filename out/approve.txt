@@ -1,0 +1,97 @@
+APPROVE_RESULTS
+--- RUN 47382736440 ---
+HTTP/2 403 
+date: Fri, 04 Dec 2026 17:22:44 GMT
+content-type: application/json; charset=utf-8
+content-length: 232
+x-github-media-type: github.v3; format=json
+x-accepted-github-permissions: actions=write
+x-github-api-version-selected: 2022-11-28
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'
+vary: Accept-Encoding, Accept, X-Requested-With
+x-github-request-id: 280E:24267B:2455D60:6EB2D51:6B12F6E4
+x-github-edge-region: iad
+server: github.com
+x-ratelimit-limit: 5000
+x-ratelimit-remaining: 4994
+x-ratelimit-reset: 1796407388
+x-ratelimit-used: 6
+x-ratelimit-resource: core
+
+{
+  "message": "This run is not from a fork pull request or queued by the Actions bot",
+  "documentation_url": "https://docs.github.com/rest/actions/workflow-runs#approve-a-workflow-run-for-a-fork-pull-request",
+  "status": "403"
+}
+
+--- RUN 47382605453 ---
+HTTP/2 403 
+date: Fri, 04 Dec 2026 17:22:45 GMT
+content-type: application/json; charset=utf-8
+content-length: 232
+x-github-media-type: github.v3; format=json
+x-accepted-github-permissions: actions=write
+x-github-api-version-selected: 2022-11-28
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'
+vary: Accept-Encoding, Accept, X-Requested-With
+x-github-request-id: 2810:4AD6A:22FD537:6AE0412:6B12F6E5
+x-github-edge-region: iad
+server: github.com
+x-ratelimit-limit: 5000
+x-ratelimit-remaining: 4993
+x-ratelimit-reset: 1796407388
+x-ratelimit-used: 7
+x-ratelimit-resource: core
+
+{
+  "message": "This run is not from a fork pull request or queued by the Actions bot",
+  "documentation_url": "https://docs.github.com/rest/actions/workflow-runs#approve-a-workflow-run-for-a-fork-pull-request",
+  "status": "403"
+}
+
+--- RUN 47382533293 ---
+HTTP/2 403 
+date: Fri, 04 Dec 2026 17:22:45 GMT
+content-type: application/json; charset=utf-8
+content-length: 232
+x-github-media-type: github.v3; format=json
+x-accepted-github-permissions: actions=write
+x-github-api-version-selected: 2022-11-28
+access-control-expose-headers: ETag, Link, Location, Retry-After, X-GitHub-OTP, X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Used, X-RateLimit-Resource, X-RateLimit-Reset, X-OAuth-Scopes, X-Accepted-OAuth-Scopes, X-Poll-Interval, X-GitHub-Media-Type, X-GitHub-SSO, X-GitHub-Request-Id, Deprecation, Sunset, Warning
+access-control-allow-origin: *
+strict-transport-security: max-age=31536000; includeSubdomains; preload
+x-frame-options: deny
+x-content-type-options: nosniff
+x-xss-protection: 0
+referrer-policy: origin-when-cross-origin, strict-origin-when-cross-origin
+content-security-policy: default-src 'none'
+vary: Accept-Encoding, Accept, X-Requested-With
+x-github-request-id: 2811:18C82E:243ECA3:6E73359:6B12F6E5
+x-github-edge-region: iad
+server: github.com
+x-ratelimit-limit: 5000
+x-ratelimit-remaining: 4992
+x-ratelimit-reset: 1796407388
+x-ratelimit-used: 8
+x-ratelimit-resource: core
+
+{
+  "message": "This run is not from a fork pull request or queued by the Actions bot",
+  "documentation_url": "https://docs.github.com/rest/actions/workflow-runs#approve-a-workflow-run-for-a-fork-pull-request",
+  "status": "403"
+}
+

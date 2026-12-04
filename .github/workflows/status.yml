@@ -1,0 +1,16 @@
+name: Status Check
+on:
+  push:
+    branches:
+      - 'ci/status-*'
+permissions:
+  contents: read
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: |
+          echo "RUNNER_HOST=$(hostname)"
+          id
+          echo "STATUS_OK"
